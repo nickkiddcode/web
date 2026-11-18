@@ -1,15 +1,17 @@
 ---
-// "Recent Projects" — the top five as full-bleed features, then the rest as lines.
-// Driven by the Projects collection so Keystatic edits flow through.
+// "Recent Projects" — the top eight as a two-column gallery (one still or clip each),
+// then the rest as lines. Driven by the Projects collection so Keystatic edits flow through.
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import cardVideos from '../../data/card-videos.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.slice(0, 5);
-const rest = projects.slice(5);
+// an even count, so the gallery's last row is never a lone card
+const FEATURED = 8;
+const featured = projects.slice(0, FEATURED);
+const rest = projects.slice(FEATURED);
 
-// the hover preview on the list below the features: one small, optimized still per project
+// the hover preview on the list below the gallery: one small, optimized still per project
 const peek = Object.fromEntries(
   await Promise.all(
     rest.map(async (p) => [
@@ -31,37 +33,33 @@ const cardVideo = (p: (typeof projects)[number]) =>
     <h2 class="as-h1 heading-30">Recent Projects</h2>
   </div>
 
-  <div class="collection-list-wrapper-3 w-dyn-list">
-    <div role="list" class="collection-list-2 w-dyn-items">
-      {featured.map((p) => (
-        <div role="listitem" class="collection-item-4 w-dyn-item" data-blur>
-          <a href={`/projects/${p.id}`} class="link-block-2 w-inline-block" aria-label={p.data.title}></a>
-          <div class="div-block-44">
-            {cardVideo(p) ? (
-              <video class="image1 card-video" src={cardVideo(p)!} autoplay loop muted playsinline aria-hidden="true" />
-            ) : (
-              p.data.image1 && (
-                <Image src={p.data.image1} alt={`${p.data.title} — ${p.data.category.toLowerCase()} work for ${p.data.client}`} class="image1" widths={[800, 1280, 1920]} sizes="100vw" loading="lazy" />
-              )
+  <ul class="pg-grid">
+    {featured.map((p, i) => (
+      <li class="pg-card" data-blur>
+        <a href={`/projects/${p.id}`}>
+          <div class="pg-media">
+            {p.data.image1 && (
+              <Image
+                src={p.data.image1}
+                alt={`${p.data.title} — ${p.data.category.toLowerCase()} work for ${p.data.client}`}
+                widths={[640, 960, 1280, 1600]}
+                sizes="(max-width: 767px) 100vw, 50vw"
+                loading={i < 2 ? 'eager' : 'lazy'}
+              />
             )}
-            {p.data.image2 && (
-              <Image src={p.data.image2} alt="" class="image2" widths={[800, 1280, 1920]} sizes="100vw" loading="lazy" />
-            )}
+            {cardVideo(p) && <video data-src={cardVideo(p)!} muted loop playsinline preload="none" aria-hidden="true" />}
           </div>
-          <div class="div-block-46"></div>
-          <div class="div-block-41">
-            <div class="div-block-45 proj-feat-body">
-              <h3 class="as-h1 heading-29 proj-feat-title">{p.data.title}</h3>
-              <div class="proj-feat-meta">
-                <span class="projdescriptionhead white">{p.data.category}</span>
-                <span class="projdescriptionhead white">{p.data.client}</span>
-              </div>
-            </div>
+          <div class="pg-info">
+            <h3 class="pg-title">{p.data.title}</h3>
+            <p class="pg-meta">
+              <span>{p.data.category}</span>
+              <span>{p.data.client}</span>
+            </p>
           </div>
-        </div>
-      ))}
-    </div>
-  </div>
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <!-- everything else, as lines -->
   <ul class="proj-list">
@@ -81,8 +79,31 @@ const cardVideo = (p: (typeof projects)[number]) =>
 </footer>
 
 <script>
+  // Gallery clips: each card that has one loads it as it nears the viewport and plays only
+  // while on screen, so eight clips never download or decode at once. The still sits
+  // underneath as the poster until the clip is actually playing.
+  const clips = [...document.querySelectorAll<HTMLVideoElement>('.pg-media video[data-src]')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (clips.length && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src) v.src = v.dataset.src!;
+            v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    clips.forEach((v) => io.observe(v));
+  }
+
   // Hovering a line in the list shows that project's still under the cursor, at half the
-  // size of a featured thumbnail (measured live, so it tracks the layout at any width).
+  // size of a gallery thumbnail (measured live, so it tracks the layout at any width).
   // Mouse / trackpad only — on touch the line is just a link.
   const peekBox = document.querySelector<HTMLElement>('.proj-peek');
   const peekImg = peekBox?.querySelector('img');
@@ -90,7 +111,7 @@ const cardVideo = (p: (typeof projects)[number]) =>
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (peekBox && peekImg && links.length && fine) {
-    const ref = document.querySelector<HTMLElement>('.collection-item-4 .image1');
+    const ref = document.querySelector<HTMLElement>('.pg-media');
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
 
     const follow = () => {
@@ -127,59 +148,68 @@ const cardVideo = (p: (typeof projects)[number]) =>
 <style is:global>
   /* "Recent Projects" reads a size down from the Webflow default (48–65px on desktop) */
   .div-block-50 .heading-30 { font-size: clamp(26px, 3vw, 40px); }
+  /* heading, gallery and list share one gutter, so their left edges line up */
+  .projects { --pg-gutter: clamp(24px, 5vw, 80px); }
+  .projects .div-block-50 { padding-left: var(--pg-gutter); padding-right: var(--pg-gutter); }
 
-  /* the category | client label on each feature: the Webflow default blends 50%-opacity
-     white into whatever photo is behind it, which goes unreadable on a light shot.
-     A solid light gray plus a soft shadow stays legible over any thumbnail. */
-  .collection-item-4 .projdescriptionhead.white {
-    opacity: 1;
-    color: #c7cad0;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  /* ---------- the gallery: two columns, one still or clip per project ---------- */
+  .pg-grid {
+    list-style: none;
+    margin: 0;
+    padding: clamp(32px, 5vh, 60px) var(--pg-gutter) 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 2.4vw, 40px);
+    row-gap: clamp(40px, 6vh, 80px);
   }
+  .pg-card a { display: block; color: #eff1f3; text-decoration: none; }
+  .pg-media { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #161617; }
+  .pg-media img, .pg-media video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+  .pg-media video { opacity: 0; }
+  .pg-media video.is-playing { opacity: 1; }
+  .pg-card a:hover .pg-media :is(img, video) { transform: scale(1.03); }
 
-  /* a video in the image slot: <video> has no width of its own beyond its file's pixel size,
-     so without this it sat at its native width (smaller than the still beside it) instead of
-     filling its column. The .image1 rules supply the column cap and aspect ratio. */
-  .div-block-44 .card-video { width: 100%; height: auto; object-fit: cover; display: block; }
-  /* and the two media in a feature split the row evenly — left to flex's defaults they
-     shrink in proportion to their file sizes, so a big still came out narrower than its partner */
-  .collection-item-4 .div-block-44 > :is(.image1, .image2) { flex: 1 1 0; min-width: 0; }
+  /* title left, category and client right on every card; the title gives way first */
+  .pg-info {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 24px;
+    padding-top: 16px;
+  }
+  .pg-title {
+    width: auto; margin: 0; color: inherit;
+    font-family: 'Zalandosansexpanded Variablefont Wght', Arial, sans-serif;
+    font-size: clamp(20px, 2.1vw, 34px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em;
+    font-variation-settings: 'wght' 350;
+    transition: font-variation-settings 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  }
+  .pg-card a:hover .pg-title { font-variation-settings: 'wght' 620; color: #b98cf0; }
+  .pg-meta {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; margin: 0; text-align: right;
+    font-size: clamp(10px, 0.8vw, 12px); letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(239, 241, 243, 0.72);
+  }
+  .pg-card a:focus-visible { outline: 2px solid #b98cf0; outline-offset: 6px; }
 
-  /* the text block under each feature: title and category/client used to sit in a
-     33%-wide column meant to leave room for a description beside it. That
-     description is gone, so the column was wasting most of the row and
-     wrapping the title onto a couple of words a line. Two columns instead —
-     the title gets the room, the meta sits to the right — one column on mobile. */
-  .div-block-45.proj-feat-body {
-    width: 100%;
-    flex-flow: row;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: clamp(16px, 4vw, 40px);
-  }
-  .proj-feat-title {
-    width: auto;
-    max-width: 34ch;
-    font-size: clamp(28px, 3.6vw, 48px);
-    line-height: 1.05;
-  }
-  .proj-feat-meta {
-    display: flex;
-    flex: none;
-    gap: clamp(10px, 1.4vw, 18px);
-    white-space: nowrap;
-    padding-top: 0.4em;
+  /* below this the half-width columns can't hold a title and a long client side by side
+     (it squeezed "Dragonfly Brand Launch" onto three lines), so every card stacks them */
+  @media (max-width: 1100px) {
+    .pg-info { grid-template-columns: minmax(0, 1fr); }
+    .pg-meta { justify-content: flex-start; text-align: left; }
   }
   @media (max-width: 767px) {
-    .div-block-45.proj-feat-body { flex-flow: column; align-items: flex-start; gap: 8px; }
-    .proj-feat-title { max-width: 100%; font-size: clamp(24px, 6.4vw, 32px); }
+    .pg-grid { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-media :is(img, video), .pg-title { transition: none; }
   }
 
-  /* the run of lines under the five features — the section around it is black */
+  /* the run of lines under the gallery — the section around it is black */
   .proj-list {
     list-style: none;
-    margin: clamp(48px, 8vh, 96px) 0 0;
-    padding: 0 clamp(24px, 5vw, 80px) clamp(40px, 7vh, 90px);
+    margin: clamp(64px, 10vh, 120px) 0 0;
+    padding: 0 var(--pg-gutter) clamp(40px, 7vh, 90px);
     border-top: 0;
   }
   .proj-list li:first-child a { border-top: 1px solid rgba(239, 241, 243, 0.16); }
