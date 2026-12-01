@@ -12,6 +12,8 @@ const projects = defineCollection({
       client: z.string().default(''),
       role: z.string().default(''),
       category: z.enum(['Campaign', 'UX', 'AI', 'Design', 'Branding']),
+      // extra filters/labels a project also belongs to, e.g. a Branding project with an AI build
+      secondaryCategories: z.array(z.enum(['Campaign', 'UX', 'AI', 'Design', 'Branding'])).default([]),
       year: z.string().default(''),
       summary: z.string().default(''),
       image1: image().nullable().default(null),

@@ -10,7 +10,9 @@ import cardVideos from '../data/card-videos.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const CATEGORIES = ['Campaign', 'UX', 'AI', 'Design', 'Branding'] as const;
-const counts = Object.fromEntries(CATEGORIES.map((c) => [c, projects.filter((p) => p.data.category === c).length]));
+// a project counts (and filters) under its main category and any secondary ones
+const cats = (p: (typeof projects)[number]) => [p.data.category, ...p.data.secondaryCategories];
+const counts = Object.fromEntries(CATEGORIES.map((c) => [c, projects.filter((p) => cats(p).includes(c)).length]));
 
 // the hover clip: the CMS video when set, else the project's card clip (scripts/card-clips.mjs), if any
 const clip = (p: (typeof projects)[number]) => p.data.video1 ?? (cardVideos as Record<string, string>)[p.id] ?? null;
@@ -46,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <ul class="wk-grid" data-grid>
       {projects.map((p, i) => (
-        <li class="wk-card" data-cat={p.data.category} data-blur>
+        <li class="wk-card" data-cat={cats(p).join('|')} data-blur>
           <a href={`/projects/${p.id}`}>
             <div class="wk-media">
               {p.data.image1 && (
@@ -63,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div class="wk-info">
               <h2 class="wk-name">{p.data.title}</h2>
               <p class="wk-tags">
-                <span>{p.data.category}</span>
+                <span>{cats(p).join(' · ')}</span>
                 {p.data.client && <span>{p.data.client}</span>}
                 {p.data.year && <span>{p.data.year}</span>}
               </p>
@@ -102,7 +104,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       grid?.classList.add('is-swapping');
       setTimeout(() => {
         const f = b.dataset.filter;
-        for (const c of cards) c.hidden = f !== 'all' && c.dataset.cat !== f;
+        for (const c of cards) c.hidden = f !== 'all' && !c.dataset.cat!.split('|').includes(f!);
         for (const c of cards) c.classList.add('is-in'); // don't make re-shown cards wait on the scroll reveal
         restagger();
         grid?.classList.remove('is-swapping');

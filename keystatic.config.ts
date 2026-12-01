@@ -39,6 +39,18 @@ export default config({
           ],
           defaultValue: 'Campaign',
         }),
+        secondaryCategories: fields.multiselect({
+          label: 'Secondary categories',
+          description: 'Optional. The project also shows under these filters, and its label reads e.g. Branding · AI.',
+          options: [
+            { label: 'Campaign', value: 'Campaign' },
+            { label: 'UX', value: 'UX' },
+            { label: 'AI', value: 'AI' },
+            { label: 'Design', value: 'Design' },
+            { label: 'Branding', value: 'Branding' },
+          ],
+          defaultValue: [],
+        }),
         year: fields.text({ label: 'Year', description: 'e.g. 2024 or 2015-2020' }),
         summary: fields.text({ label: 'Summary', multiline: true }),
         image1: fields.image({

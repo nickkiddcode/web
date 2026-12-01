@@ -4,6 +4,9 @@
   "client": "4R Fences and Patios",
   "role": "Creative Director",
   "category": "Branding",
+  "secondaryCategories": [
+    "AI"
+  ],
   "year": "2024–2026",
   "summary": "Built for your family. By our family.",
   "image1": "../../assets/projects/4r/4r-website-and-crm.webp",

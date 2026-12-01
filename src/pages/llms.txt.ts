@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
   const work = projects
     .map((p) => {
       const d = p.data;
-      const meta = [d.category, d.client, d.role, d.year].filter(Boolean).join(' · ');
+      const meta = [[d.category, ...d.secondaryCategories].join(' / '), d.client, d.role, d.year].filter(Boolean).join(' · ');
       const awards = d.awards.length ? ` Awards: ${d.awards.join('; ')}.` : '';
       return `- [${d.title}](${url(`/projects/${p.id}`)}): ${meta}${d.summary ? ` — ${d.summary}` : ''}${awards}`;
     })

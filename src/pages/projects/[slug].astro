@@ -44,7 +44,7 @@ if (d.password && Astro.request.method === 'POST') {
 const details = [
   ['Client', d.client],
   ['Role', d.role],
-  ['Category', d.category],
+  ['Category', [d.category, ...d.secondaryCategories].join(', ')],
   ['Year', d.year],
 ].filter(([, v]) => v);
 
@@ -72,7 +72,7 @@ const caseStudy = {
   description: pageDescription,
   url: new URL(Astro.url.pathname, Astro.site).href,
   ...(shareImage && { image: new URL(shareImage, Astro.site).href }),
-  genre: d.category,
+  genre: d.secondaryCategories.length ? [d.category, ...d.secondaryCategories] : d.category,
   ...(d.year && { dateCreated: d.year.slice(0, 4) }),
   creator: { '@id': NICK },
   ...(d.client && { sourceOrganization: { '@type': 'Organization', name: d.client } }),
@@ -216,7 +216,7 @@ const films = d.videoEmbeds.filter((url) => !(d.heroEmbed && !d.video1 && url ==
         <span class="cs-label cs-label--dark">Next project</span>
         <span class="cs-next-body">
           <span class="cs-next-title">{next.data.title}</span>
-          <span class="cs-next-tags">{[next.data.category, next.data.client].filter(Boolean).join(' · ')}</span>
+          <span class="cs-next-tags">{[[next.data.category, ...next.data.secondaryCategories].join(' · '), next.data.client].filter(Boolean).join(' · ')}</span>
         </span>
         {nextImage && <img class="cs-next-img" src={nextImage} alt="" loading="lazy" />}
       </a>

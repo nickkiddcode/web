@@ -52,7 +52,7 @@ const cardVideo = (p: (typeof projects)[number]) =>
           <div class="pg-info">
             <h3 class="pg-title">{p.data.title}</h3>
             <p class="pg-meta">
-              <span>{p.data.category}</span>
+              <span>{[p.data.category, ...p.data.secondaryCategories].join(' · ')}</span>
               <span>{p.data.client}</span>
             </p>
           </div>
@@ -67,7 +67,7 @@ const cardVideo = (p: (typeof projects)[number]) =>
       <li data-blur>
         <a href={`/projects/${p.id}`} data-peek={peek[p.id] ?? undefined}>
           <span class="proj-list-title">{p.data.title}</span>
-          <span class="proj-list-cat">{p.data.category}</span>
+          <span class="proj-list-cat">{[p.data.category, ...p.data.secondaryCategories].join(' · ')}</span>
           <span class="proj-list-client">{p.data.client}</span>
         </a>
       </li>
