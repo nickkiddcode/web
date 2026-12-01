@@ -73,6 +73,11 @@ export default config({
         overview: fields.markdoc.inline({ label: 'Overview' }),
         approach: fields.markdoc.inline({ label: 'Approach' }),
         outcome: fields.markdoc.inline({ label: 'Outcome' }),
+        awards: fields.array(fields.text({ label: 'Award' }), {
+          label: 'Awards',
+          description: 'One per line: award, then a dash and the detail, e.g. "Indigo Design Award, Gold — Websites, 2025". The part after — shows small.',
+          itemLabel: (p) => p.value || 'award',
+        }),
         password: fields.text({
           label: 'Password (optional)',
           description:

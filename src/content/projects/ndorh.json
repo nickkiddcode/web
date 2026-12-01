@@ -1,8 +1,8 @@
 {
   "title": "National Day of Racial Healing",
-  "order": 5,
+  "order": 6,
   "client": "W.K. Kellogg Foundation",
-  "role": "",
+  "role": "Creative Director",
   "category": "UX",
   "year": "2023",
   "summary": "The W.K. Kellogg Foundation takes racial equity seriously and needed a website capable of activating their entire community toward a common goal.",
@@ -10,16 +10,20 @@
   "video1": null,
   "heroEmbed": null,
   "videoEmbeds": [],
-  "image2": "../../assets/projects/66f76454d295dfbc1cb9f0be_Today-s-Prompt-V1.jpg",
-  "image3": "../../assets/projects/66f76453d295dfbc1cb9f0ac_Unemployment-Rates.jpg",
-  "image4": "../../assets/projects/66f764538efb70416df9c421_This-is-your-mark.jpg",
-  "image5": "../../assets/projects/66f7649a9afe7e33065db9a8_About-V2-min.jpg",
-  "image6": null,
-  "image7": null,
-  "image8": null,
+  "image2": "../../assets/projects/ndorh/ndorh-desktop-mockup.webp",
+  "image3": "../../assets/projects/ndorh/ndorh-wireframes.webp",
+  "image4": "../../assets/projects/ndorh/ndorh-style-guide.webp",
+  "image5": "../../assets/projects/ndorh/ndorh-desktop-screens.webp",
+  "image6": "../../assets/projects/ndorh/ndorh-mobile-screens.webp",
+  "image7": "../../assets/projects/ndorh/ndorh-mobile-mockup.webp",
+  "image8": "../../assets/projects/ndorh/ndorh-live-mode.webp",
   "image9": null,
   "image10": null,
-  "overview": "The W.K. Kellogg Foundation wanted to activate their community and encourage engagement around the National Day of Racial Healing. So, we created a community goal to reveal an art piece and potentially more. To reveal a pixel a user must do one of the following:\n\n1. Educate Myself: They can take a journey through past and current events and follow the thread to see why change is so necessary and learn exactly what Racial Equity means.\n2. Speak and Listen: WKKF rotates out prompts for users to answer. They can then read other truths to learn and share on social media.\n3. Take Action: All NDORH community events are listed in one place. So users can choose and event to attend and earn a pixel.\n\nThe site has beautiful animations and pixels reveal live as users interact with the website. W.K. Kellogg Foundation now uses site to activate their audience and encourage real change within the community.\n\n## My role\n\nI came up with the concept and built the UX, then led a cross-functional team across two agencies to execute the design and development.\n\n## The concept\n\nThe idea came from a simple insight. If you begin to pull on the threads of racism and inequality, you will find instance after instance of moments where people were held back. We wanted to allow the user to follow those threads so they can understand why equity is so important. On top of that, we knew progress can only happen as a community and a community goal is a great behavioral technique to encourage engagement.\n\nNow the design is used every year to host the National Day of Racial Healing",
-  "approach": "",
-  "outcome": ""
+  "overview": "The W.K. Kellogg Foundation wanted to activate their community and encourage engagement around the National Day of Racial Healing. The day ends in a live NBC telecast, but the site had to carry that weight all year: educational without feeling static, actionable without feeling transactional, and ready for live-event traffic.\n\n## The concept\n\nThe idea came from a simple insight. If you begin to pull on the threads of racism and inequality, you will find instance after instance of moments where people were held back. We wanted to allow the user to follow those threads so they can understand why equity is so important. On top of that, we knew progress can only happen as a community and a community goal is a great behavioral technique to encourage engagement.",
+  "approach": "So, we created a community goal to reveal an art piece and potentially more. To reveal a pixel a user must do one of the following:\n\n1. Educate Myself: They can take a journey through past and current events and follow the thread to see why change is so necessary and learn exactly what Racial Equity means. The history is broken into short units, so people can absorb the key themes and choose when to go deeper.\n2. Speak and Listen: WKKF rotates out prompts for users to answer. Each answer becomes a personal card published on the site, so users can read other truths to learn and share them on social media.\n3. Take Action: All NDORH community events are listed in one place. So users can pledge to attend an event and earn a pixel, and every pledge feeds a rotating display of collective action.\n\nThe site has beautiful animations and pixels reveal live as users interact with the website. When the countdown hits zero, the whole site switches into live mode for the NBC telecast, so the build-up, the broadcast, and everything after it live in one place. Underneath it all is a full style guide—type, color, iconography, shapes, buttons, and gradients—so every page speaks the same language.\n\n## My role\n\nI came up with the concept and built the UX, then led a cross-functional team across two agencies to execute the design and development.",
+  "outcome": "The redesign helped support the most successful National Day of Racial Healing to date. W.K. Kellogg Foundation now uses the site to activate their audience and encourage real change within the community, and the design is used every year to host the National Day of Racial Healing.",
+  "awards": [
+    "Indigo Design Award, Gold — Website Design for Social Change, 2025",
+    "C2A Award — Websites, Online Media, 2025"
+  ]
 }

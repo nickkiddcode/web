@@ -1,0 +1,31 @@
+{
+  "title": "W.K. Kellogg Foundation Website",
+  "order": 18,
+  "client": "W.K. Kellogg Foundation",
+  "role": "Creative Director",
+  "category": "UX",
+  "year": "2024",
+  "summary": "The W.K. Kellogg Foundation exists to answer one question: what do children need to thrive? So we built the homepage to answer it, as one infinitely zooming scroll.",
+  "image1": "../../assets/projects/wkkf/wkkf-desktop-mockup.webp",
+  "video1": "/assets/projects/video/wkkf-zoom.mp4",
+  "heroEmbed": null,
+  "videoEmbeds": [],
+  "image2": "../../assets/projects/wkkf/wkkf-desktop-mockup.webp",
+  "image3": "../../assets/projects/wkkf/wkkf-moodboard.webp",
+  "image4": "../../assets/projects/wkkf/wkkf-component-library.webp",
+  "image5": "../../assets/projects/wkkf/wkkf-zoom-scenes.webp",
+  "image6": "../../assets/projects/wkkf/wkkf-sitemap.webp",
+  "image7": "../../assets/projects/wkkf/wkkf-mobile.webp",
+  "image8": "../../assets/projects/wkkf/wkkf-pages.webp",
+  "image9": "../../assets/projects/wkkf/wkkf-scroll-mockup.webp",
+  "image10": null,
+  "overview": "The W.K. Kellogg Foundation needed a new wkkf.org. It had to organize a huge library of content, spotlight community impact, and build the whole journey around the foundation’s core question: what do children need to thrive? From day one, the mandate was clear. This could not feel like a conventional nonprofit site.",
+  "approach": "We answered the question with the homepage itself. It opens on a girl outside the Ann J. Kellogg School. Every scroll zooms through a window into the next part of the answer: healthy food, good health, early care and education, families with good jobs, and finally the promise of an equitable future. One continuous zoom, with no hard page breaks.\n\nAround it, we mapped the information architecture for a deep, content-heavy site, designed a Where We Work experience that reveals regional detail on demand, and built a Digital Component Library (type, color, buttons, cards, modals) that became the backbone for the site’s custom WordPress blocks.\n\n## My role\n\nI was the creative director. I worked with a team of innovative developers to build an infinitely zooming scroll, which hadn’t really been done before.",
+  "outcome": "- 129.5% growth in new user acquisition",
+  "awards": [
+    "Indigo Design Award, Gold — Website Design (UX & UI), 2025",
+    "Indigo Design Award, Gold — Animation & Illustration for Websites, 2025",
+    "Indigo Design Award, Silver — WordPress Themes, 2025"
+  ],
+  "password": null
+}

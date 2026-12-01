@@ -30,6 +30,7 @@ const projects = defineCollection({
       overview: z.string().default(''),
       approach: z.string().default(''),
       outcome: z.string().default(''),
+      awards: z.array(z.string()).default([]),
       password: z.string().nullable().default(null),
     }),
 });

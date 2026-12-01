@@ -152,7 +152,7 @@ const films = d.videoEmbeds.filter((url) => !(d.heroEmbed && !d.video1 && url ==
     </div>
 
     {/* ---------- the story ---------- */}
-    {sections.length > 0 && (
+    {(sections.length > 0 || d.awards.length > 0) && (
       <section class="cs-story">
         {sections.map(([label, html]) => (
           <div class:list={['cs-block', label === 'Outcome' && 'cs-outcome']} data-blur>
@@ -160,6 +160,25 @@ const films = d.videoEmbeds.filter((url) => !(d.heroEmbed && !d.video1 && url ==
             <div class="cs-body" set:html={html} />
           </div>
         ))}
+        {d.awards.length > 0 && (
+          <div class="cs-block cs-outcome cs-awards" data-blur>
+            <h2 class="cs-label">Awards</h2>
+            <div class="cs-body">
+              {/* "Award — category, year": the award reads large, the detail after the dash small */}
+              <ul>
+                {d.awards.map((a) => {
+                  const [name, ...rest] = a.split(' — ');
+                  return (
+                    <li>
+                      {name}
+                      {rest.length > 0 && <span class="cs-award-detail">{rest.join(' — ')}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
       </section>
     )}
 
@@ -284,6 +303,11 @@ const films = d.videoEmbeds.filter((url) => !(d.heroEmbed && !d.video1 && url ==
     font-variation-settings: 'wght' 300; transition: font-variation-settings 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
   }
   .cs-outcome .cs-body :global(li:hover) { font-variation-settings: 'wght' 600; color: var(--purple, #6100b9); }
+  .cs-award-detail {
+    display: block; margin-top: 10px;
+    font-family: 'Work Sans', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.5;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
 
   /* ---------- films + gallery ---------- */
   .cs-films { padding: clamp(80px, 12vh, 160px) var(--gutter) 0; display: grid; gap: clamp(32px, 5vh, 64px); }

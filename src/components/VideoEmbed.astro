@@ -17,10 +17,16 @@ const { url } = Astro.props;
 const yt = url.match(/youtube\.com\/(?:embed\/|watch\?v=)([\w-]{6,})/);
 // Matches both player.vimeo.com/video/ID(?h=HASH) and the share-link format
 // vimeo.com/ID/HASH used for unlisted/private videos — the hash is required
-// for those to actually embed, not just cosmetic.
-const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:[/?](?:h=)?([\w-]+))?/);
+// for those to actually embed, not just cosmetic. Only a /HASH path segment or an
+// h= parameter counts: other query params (e.g. ?app_id=122963) aren't a hash.
+const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+)|\?(?:[^#]*&)?h=([\da-f]+))?/);
 const ytId = yt?.[1];
-const vimeoSrc = vimeo ? `https://player.vimeo.com/video/${vimeo[1]}${vimeo[2] ? `?h=${vimeo[2]}` : ''}` : null;
+const vimeoHash = vimeo?.[2] ?? vimeo?.[3];
+// title/byline/portrait off: otherwise the player overlays the upload's file name
+// (e.g. "nk-4r-reel-16x9") and the account avatar on the first frame
+const vimeoSrc = vimeo
+  ? `https://player.vimeo.com/video/${vimeo[1]}?${vimeoHash ? `h=${vimeoHash}&` : ''}title=0&byline=0&portrait=0`
+  : null;
 ---
 
 <div class="embed-box">
