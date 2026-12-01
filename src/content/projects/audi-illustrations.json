@@ -1,6 +1,6 @@
 {
   "title": "Audi Illustrations",
-  "order": 7,
+  "order": 8,
   "client": "Audi",
   "role": "",
   "category": "Design",
@@ -21,5 +21,11 @@
   "image10": null,
   "overview": "We wanted to thank our Audi clients for a year of brave briefs.",
   "approach": "We decided to each illustrate posters exploring the history of Audi. I chose a vintage approach, illustrating their V16 Streamliner and Type D Grand D Prix Wagen. We handmade the tubes and branded them with Audi logos to send to them.",
-  "outcome": "Our clients loved them and asked for extra prints. They were so well received we won countless awards including Gold National Addy and were featured in Lürzer's Archive's 200 Best Illustrators."
+  "outcome": "Our clients loved them and asked for extra prints. They were so well received we won countless awards including Gold National Addy and were featured in Lürzer's Archive's 200 Best Illustrators.",
+  "awards": [
+    "Gold National Addy — 2018",
+    "2 Silver National Addys — 2018",
+    "Gold DSVC Award — 2018",
+    "Lürzer’s Archive 200 Best Illustrators — 2018"
+  ]
 }
